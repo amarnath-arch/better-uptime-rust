@@ -11,17 +11,17 @@ struct User {
     password: String,
 }
 
-pub struct UserReturn {
-    pub id: String,
-    pub token: String,
-}
+// pub struct UserReturn {
+//     pub id: String,
+//     pub token: String,
+// }
 
 impl Store {
     pub fn sign_up(
         &mut self,
         email: String,
         password: String,
-    ) -> Result<UserReturn, diesel::result::Error> {
+    ) -> Result<String, diesel::result::Error> {
         let id = Uuid::new_v4();
 
         let user = User {
@@ -35,17 +35,14 @@ impl Store {
             .returning(User::as_returning())
             .get_result(&mut self.connection)?;
 
-        Ok(UserReturn {
-            id: id.to_string(),
-            token: String::from("token"),
-        })
+        Ok(id.to_string())
     }
 
     pub fn sign_in(
         &mut self,
         input_email: String,
         input_password: String,
-    ) -> Result<UserReturn, diesel::result::Error> {
+    ) -> Result<String, diesel::result::Error> {
         use crate::schema::user::dsl::*;
 
         let found_user = user
@@ -57,9 +54,6 @@ impl Store {
             return Err(diesel::result::Error::NotFound);
         }
 
-        Ok(UserReturn {
-            id: found_user.id,
-            token: String::from("token"),
-        })
+        Ok(found_user.id)
     }
 }

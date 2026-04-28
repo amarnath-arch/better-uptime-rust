@@ -5,9 +5,9 @@ use diesel::prelude::*;
 #[diesel(table_name = crate::schema::website)]
 #[diesel(check_for_backend(diesel::pg::Pg))]
 pub struct Website {
-    id: i32,
-    url: String,
-    user_id: String,
+    pub id: i32,
+    pub url: String,
+    pub user_id: String,
 }
 
 #[derive(Queryable, Selectable, Insertable)]

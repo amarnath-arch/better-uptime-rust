@@ -12,3 +12,10 @@ pub struct UserSignUpResponse {
     pub id: String,
     pub token: String,
 }
+
+#[derive(Serialize, Deserialize)]
+pub struct GetWebsiteResponse {
+    pub id: i32,
+    pub url: String,
+    pub user_id: String,
+}
